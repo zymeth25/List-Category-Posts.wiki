@@ -21,6 +21,26 @@ Example:
 
 `[catlist id=5 numberposts=15 pagination=yes instance=2]`
 
+## Dynamic pagination
+
+Links to the first and last page are always displayed, but by default only 5 pages before and after the
+current page are shown. You can change this with the `pagination_padding` parameter.
+
+Example:
+
+Let's say we have 100 posts and the following shortcode:
+
+`[catlist pagination=yes numberposts=5]`
+
+There will be 20 pages but the plugin won't print links to all of them. The initial output will be `1 2 3 4 5 6 ... 20`.
+If we navigate to page 10 the output will be `1 ... 5 6 7 8 9 10 11 12 13 14 15 ... 20`.
+
+Now, if we stay on the 10th page but change the shortcode to:
+
+`[catlist pagination=yes numberposts=5 pagination_padding=3]`
+
+the output will be `1 ... 7 8 9 10 11 12 13 ... 20`.
+
 ## Bookmarks in pagination links
 
 Pagination links are automatically appended with bookmarks to the list they are part of, i.e. lcp_instance. While this is desirable by many users, it can cause a real mess in many (badly written 😉 ) themes and plugins. So @zymeth25 proposed the `pagination_bookmarks` shortcode parameter. If present and set to `no` the plugin won't append bookmarks to pagination URLs.
